@@ -1,0 +1,307 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized admin account marker",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Admin-controlled platform limits, payment methods, QR code, and reward rates",
+      "type": "object",
+      "properties": {
+        "minTopUp": { "type": "number" },
+        "maxTopUp": { "type": "number" },
+        "minWithdraw": { "type": "number" },
+        "maxWithdraw": { "type": "number" },
+        "dailyCheckInReward": { "type": "number" },
+        "referralL1Rate": { "type": "number" },
+        "referralL2Rate": { "type": "number" },
+        "referralL3Rate": { "type": "number" },
+        "upiEnabled": { "type": "boolean" },
+        "qrEnabled": { "type": "boolean" },
+        "bankPayEnabled": { "type": "boolean" },
+        "gatewayPayEnabled": { "type": "boolean" },
+        "officialUpiId": { "type": "string" },
+        "officialQrUrl": { "type": "string" },
+        "telegramUrl": { "type": "string" },
+        "supportEmail": { "type": "string" },
+        "announcementBanner": { "type": "string" },
+        "maintenanceMode": { "type": "boolean" },
+        "cashbackDisclosure": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["minTopUp", "maxTopUp", "minWithdraw", "maxWithdraw", "updatedAt"]
+    },
+    "VipPlan": {
+      "title": "VipPlan",
+      "description": "Membership / VIP tier configuration (VIP 0 to VIP 8)",
+      "type": "object",
+      "properties": {
+        "level": { "type": "integer" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "cashbackPercent": { "type": "number" },
+        "validityDays": { "type": "integer" },
+        "benefits": { "type": "array" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["level", "name", "price", "discountPercent", "cashbackPercent", "validityDays", "active", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Shopping catalog product item",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "originalPrice": { "type": "number" },
+        "discountedPrice": { "type": "number" },
+        "stock": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "category", "originalPrice", "discountedPrice", "stock", "active", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Admin-managed promotional discount code",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "discountPercent": { "type": "number" },
+        "maxDiscount": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "maxDiscount", "minOrderAmount", "active", "createdAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Global notification or announcement",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile, wallet balances, VIP tier, and payout bindings",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "referredByCode": { "type": "string" },
+        "referredByUid": { "type": "string" },
+        "walletBalance": { "type": "number" },
+        "rewardsBalance": { "type": "number" },
+        "cashbackBalance": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "vipLevel": { "type": "integer" },
+        "vipExpiresAt": { "type": "string", "format": "date-time" },
+        "bankAccountNumber": { "type": "string" },
+        "bankIfsc": { "type": "string" },
+        "bankHolderName": { "type": "string" },
+        "upiId": { "type": "string" },
+        "txPasswordHash": { "type": "string" },
+        "addresses": { "type": "array" },
+        "lastCheckInDate": { "type": "string" },
+        "checkInStreak": { "type": "integer" },
+        "lastSpinDate": { "type": "string" },
+        "completedTaskIds": { "type": "array" },
+        "blocked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "referralCode", "walletBalance", "rewardsBalance", "cashbackBalance", "totalSpent", "vipLevel", "blocked", "createdAt", "updatedAt"]
+    },
+    "ReferralCodeMap": {
+      "title": "ReferralCodeMap",
+      "description": "Publicly resolvable referral code to inviter UID mapping without PII",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerMaskedName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "ownerUid", "ownerMaskedName", "createdAt"]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "Multi-level referral team entry without sensitive PII",
+      "type": "object",
+      "properties": {
+        "referrerUid": { "type": "string" },
+        "referredUid": { "type": "string" },
+        "maskedName": { "type": "string" },
+        "level": { "type": "integer" },
+        "vipLevel": { "type": "integer" },
+        "activeMember": { "type": "boolean" },
+        "totalCommissionEarned": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerUid", "referredUid", "maskedName", "level", "vipLevel", "activeMember", "totalCommissionEarned", "createdAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Wallet top-up, spend, cashback, or reward ledger record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "type": { "type": "string", "enum": ["TOPUP", "ORDER_PAYMENT", "VIP_UPGRADE", "CHECKIN", "LUCKY_DRAW", "TASK_REWARD", "REFERRAL_BONUS", "CASHBACK", "ADMIN_ADJUST"] },
+        "amount": { "type": "number" },
+        "channel": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "SUCCESSFUL", "REJECTED"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "type", "amount", "channel", "referenceId", "status", "createdAt", "updatedAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Rewards withdrawal payout request",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["BANK", "UPI"] },
+        "destinationSummary": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "amount", "method", "destinationSummary", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer shopping order and tracking state",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "itemsSummary": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponCode": { "type": "string" },
+        "cashbackEarned": { "type": "number" },
+        "totalPaid": { "type": "number" },
+        "deliveryAddress": { "type": "string" },
+        "status": { "type": "string", "enum": ["PLACED", "CONFIRMED", "PACKED", "SHIPPED", "DELIVERED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "itemsSummary", "subtotal", "discountAmount", "cashbackEarned", "totalPaid", "deliveryAddress", "status", "createdAt", "updatedAt"]
+    },
+    "PersonalNotice": {
+      "title": "PersonalNotice",
+      "description": "User-scoped notification for orders, payouts, and rewards",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "read", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit log of financial and administrative actions",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "action", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Admin role directory"
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global platform configuration"
+    },
+    "/vip_plans/{planId}": {
+      "schema": { "$ref": "#/entities/VipPlan" },
+      "description": "VIP 0 through VIP 8 membership definitions"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "E-commerce product catalog"
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional coupon codes"
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "Global notices and announcements"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer private profiles and wallet balances"
+    },
+    "/referral_codes/{code}": {
+      "schema": { "$ref": "#/entities/ReferralCodeMap" },
+      "description": "Referral code lookup table"
+    },
+    "/referrals/{referralId}": {
+      "schema": { "$ref": "#/entities/ReferralRecord" },
+      "description": "Referral team tree records"
+    },
+    "/wallet_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Wallet top-ups, payments, and reward transactions"
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Withdrawal payout requests"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer shopping orders"
+    },
+    "/users/{userId}/personal_notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/PersonalNotice" },
+      "description": "User-scoped notifications"
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Audit logs for admin and system actions"
+    }
+  }
+}

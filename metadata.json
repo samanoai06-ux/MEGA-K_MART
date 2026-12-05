@@ -1,0 +1,6 @@
+{
+  "name": "MEGA K-MART",
+  "description": "Premium E-Commerce & Membership Rewards Platform with wallet management, VIP tiers, referral rewards, and complete admin controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
